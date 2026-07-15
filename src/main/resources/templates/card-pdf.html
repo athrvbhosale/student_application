@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Student Card</title>
+</head>
+
+<body>
+
+<h2>Student Card</h2>
+
+<p>
+    Student :
+    <span th:text="${student.name}"></span>
+</p>
+
+<p>
+	Photo :
+</p>
+<img th:src="'data:' + ${photoType} + ';base64,' + ${photoBase64}"
+     width="150"
+     height="150"
+     alt="Student Photo" />
+
+<p>
+    Teacher :
+    <span th:text="${student.teacher != null ? student.teacher.name : 'Not Assigned'}"></span>
+</p>
+
+<p>
+    Card Number :
+    <span th:text="${card.cardNumber}"></span>
+</p>
+
+<p>
+    Blood Group :
+    <span th:text="${card.bloodGroup}"></span>
+</p>
+
+<p>
+    Issue Date :
+    <span th:text="${card.issueDate}"></span>
+</p>
+
+<p>
+    Expiry Date :
+    <span th:text="${card.expiryDate}"></span>
+</p>
+
+<h3>Courses</h3>
+
+<ul>
+    <li th:each="course : ${student.courses}"
+        th:text="${course.courseName}">
+    </li>
+</ul>
+
+</body>
+
+</html>

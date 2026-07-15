@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Edit Student Card</title>
+</head>
+
+<body>
+
+<h2>Edit Student Card</h2>
+
+<p>
+    Student ID :
+    <span th:text="${student.id}"></span>
+</p>
+
+<p>
+    Student Name :
+    <span th:text="${student.name}"></span>
+</p>
+
+<form th:action="@{/students/card/edit}" method="post">
+
+    <!-- Card ID -->
+    <input type="hidden"
+           name="id"
+           th:value="${card.id}">
+
+    <!-- Student ID -->
+    <input type="hidden"
+           name="studentId"
+           th:value="${student.id}">
+
+    <label>Card Number:</label>
+    <input type="text"
+           name="cardNumber"
+           th:value="${card.cardNumber}"
+           required>
+
+    <br><br>
+
+    <label>Blood Group:</label>
+
+	<select name="bloodGroup" required>
+
+			    <option value="">Select Blood Group</option>
+
+			    <option
+			        th:each="bg : ${bloodGroups}"
+			        th:value="${bg}"
+			        th:text="${bg.display}"
+					th:selected="${bg == card.bloodGroup}">
+			    </option>
+
+			</select>
+
+    <br><br>
+
+    <label>Issue Date:</label>
+    <input type="date"
+           name="issueDate"
+           th:value="${card.issueDate}"
+           required>
+
+    <br><br>
+
+    <label>Expiry Date:</label>
+    <input type="date"
+           name="expiryDate"
+           th:value="${card.expiryDate}"
+           required>
+
+    <br><br>
+
+    <button type="submit">
+        Update Card
+    </button>
+
+</form>
+
+<br>
+
+<a th:href="@{/students/card/view(id=${student.id})}">
+    <button>Back</button>
+</a>
+
+</body>
+</html>

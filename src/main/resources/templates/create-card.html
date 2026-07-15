@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Create Card</title>
+</head>
+
+<body>
+	
+	<h2>Create Card</h2>
+	
+	<p>
+		Student ID:
+		<span th:text="${student.id}"></span>
+	</p>
+	
+	<p>
+		Student Name:
+		<span th:text="${student.name}"></span>
+	</p>
+				
+	<form th:action="@{/students/card/create}"
+	      method="post"
+	      enctype="multipart/form-data">
+
+	    <input type="hidden"
+	           name="studentId"
+	           th:value="${student.id}">
+
+	    <label>Photo:</label>
+
+	    <input
+	        type="file"
+	        name="imageFile"
+	        accept="image/*"
+	        required>
+
+	    <br><br>
+
+	    <label>Card Number:</label>
+	    <input type="text"
+	           name="cardNumber"
+	           required>
+
+	    <br><br>
+
+	    <label>Blood Group:</label>
+
+	    <select name="bloodGroup" required>
+
+	        <option value="">Select Blood Group</option>
+
+	        <option
+	            th:each="bg : ${bloodGroups}"
+	            th:value="${bg}"
+	            th:text="${bg.display}">
+	        </option>
+
+	    </select>
+
+	    <br><br>
+
+	    <label>Issue Date:</label>
+	    <input type="date" name="issueDate" required>
+
+	    <br><br>
+
+	    <label>Expiry Date:</label>
+	    <input type="date" name="expiryDate" required>
+
+	    <br><br>
+
+	    <button type="submit">
+	        Create Card
+	    </button>
+
+	</form>
+<br>
+
+<a href="/students">
+    <button>Back</button>
+</a>
+
+</body>
+</html>
+		
+		

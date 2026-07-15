@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Add Teacher</title>
+</head>
+
+<body>
+
+<h2>Add Teacher</h2>
+
+<form th:action="@{/teachers/add}" method="post">
+
+    Name:
+    <input type="text" name="name" required>
+
+    <br><br>
+
+    Subject:
+    <input type="text" name="subject" required>
+
+    <br><br>
+
+    <button type="submit">
+        Add Teacher
+    </button>
+
+</form>
+
+<br>
+
+<a href="/teachers">
+    <button>Back</button>
+</a>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Student Card</title>
+</head>
+
+<body>
+
+<h2>Student Card</h2>
+
+<p>
+    Student :
+    <span th:text="${student.name}"></span>
+</p>
+
+<p>
+	Photo :
+</p>
+<img th:src="@{/students/card/photo(id=${card.id})}"
+     width="150"
+     height="150"
+     alt="Student Photo" />
+
+<p>
+    Teacher :
+    <span th:text="${student.teacher != null ? student.teacher.name : 'Not Assigned'}"></span>
+</p>
+
+<p>
+    Card Number :
+    <span th:text="${card.cardNumber}"></span>
+</p>
+
+<p>
+    Blood Group :
+    <span th:text="${card.bloodGroup}"></span>
+</p>
+
+<p>
+    Issue Date :
+    <span th:text="${card.issueDate}"></span>
+</p>
+
+<p>
+    Expiry Date :
+    <span th:text="${card.expiryDate}"></span>
+</p>
+
+<h3>Courses</h3>
+
+<ul>
+    <li th:each="course : ${student.courses}"
+        th:text="${course.courseName}">
+    </li>
+</ul>
+
+<br>
+
+<a th:href="@{/students/card/edit(id=${student.id})}">
+    <button>Edit Card</button>
+</a>
+
+<a href="/students">
+    <button>Back</button>
+</a>
+
+<br><br>
+
+<style>
+.download-btn {
+    background-color: lightgreen;
+    color: black;
+    padding: 6px 14px;
+    cursor: pointer;
+    border: 1px solid black;
+}
+
+.download-btn:hover {
+    background-color: green;
+    color: white;
+}
+</style>
+
+<a th:href="@{/students/card/pdf(id=${student.id})}">
+    <button class="download-btn">Download PDF</button>
+</a>
+
+</body>
+
+</html>

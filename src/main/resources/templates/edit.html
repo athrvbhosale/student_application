@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Student</title>
+</head>
+<body>
+
+<h1>Edit Student</h1>
+
+<form action="/students/update"
+      method="post">
+
+    <input type="hidden"
+           name="id"
+           th:value="${student.id}">
+
+    Name:
+    <input type="text"
+           name="name"
+           th:value="${student.name}">
+
+    <br><br>
+
+    Age:
+    <input type="number"
+           name="age"
+           th:value="${student.age}">
+
+    <br><br>
+
+    <button type="submit">
+        Save Changes
+    </button>
+
+</form>
+
+</body>
+</html>

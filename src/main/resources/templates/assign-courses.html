@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Assign Courses</title>
+</head>
+
+<body>
+
+<h2>Assign Courses</h2>
+
+<p>
+    Student ID :
+    <span th:text="${student.id}"></span>
+</p>
+
+<p>
+    Student Name :
+    <span th:text="${student.name}"></span>
+</p>
+
+<hr>
+
+<form th:action="@{/students/courses}" method="post">
+
+    <input
+        type="hidden"
+        name="studentId"
+        th:value="${student.id}">
+
+    <div th:each="course : ${courses}">
+
+        <input
+            type="checkbox"
+            name="courseIds"
+            th:value="${course.id}">
+
+        <span th:text="${course.courseName}"></span>
+
+        <br>
+
+    </div>
+
+    <br>
+
+    <button type="submit">
+        Save Courses
+    </button>
+
+</form>
+
+<br>
+
+<a href="/students">
+    <button>Back</button>
+</a>
+
+</body>
+
+</html>
